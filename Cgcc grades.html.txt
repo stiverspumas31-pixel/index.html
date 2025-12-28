@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CGCC Student Grades - BdSearch</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #fff;
+        margin: 0;
+        color: #202124;
+    }
+
+    /* GOOGLE-LIKE HEADER */
+    .top-bar {
+        display: none;
+        align-items: center;
+        padding: 15px 30px;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    .top-logo {
+        font-size: 26px;
+        font-weight: bold;
+        margin-right: 25px;
+    }
+
+    .top-logo span:nth-child(1) { color: #4285f4; }
+    .top-logo span:nth-child(2) { color: #ea4335; }
+
+    .top-search input {
+        width: 550px;
+        padding: 10px 18px;
+        border-radius: 24px;
+        border: 1px solid #dfe1e5;
+        font-size: 16px;
+        outline: none;
+    }
+
+    /* HOME */
+    .home {
+        text-align: center;
+        margin-top: 140px;
+    }
+
+    .logo {
+        font-size: 90px;
+        font-weight: bold;
+        letter-spacing: -4px;
+    }
+
+    .logo span:nth-child(1) { color: #4285f4; }
+    .logo span:nth-child(2) { color: #ea4335; }
+
+    .search-box {
+        margin-top: 30px;
+    }
+
+    .search-box input {
+        width: 580px;
+        padding: 14px 22px;
+        border-radius: 30px;
+        border: 1px solid #dfe1e5;
+        font-size: 17px;
+        outline: none;
+    }
+
+    .search-box button {
+        margin-top: 25px;
+        padding: 10px 18px;
+        border-radius: 4px;
+        border: none;
+        background: #f8f9fa;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .search-box button:hover {
+        border: 1px solid #dadce0;
+    }
+
+    /* RESULTS */
+    .results {
+        display: none;
+        max-width: 700px;
+        margin: 40px 0 0 180px;
+    }
+
+    .result-title {
+        font-size: 20px;
+        color: #1a0dab;
+        margin-bottom: 6px;
+    }
+
+    .result-url {
+        color: #006621;
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .result-card {
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 18px;
+        margin-top: 15px;
+        background: #fff;
+    }
+
+    footer {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        background: #f2f2f2;
+        padding: 12px 30px;
+        font-size: 14px;
+        color: #555;
+    }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR (AFTER SEARCH) -->
+<div class="top-bar" id="topBar">
+    <div class="top-logo"><span>Bd</span><span>Search</span></div>
+    <div class="top-search">
+        <input id="topQuery" type="text">
+    </div>
+</div>
+
+<!-- HOME PAGE -->
+<div class="home" id="home">
+    <div class="logo"><span>Bd</span><span>Search</span></div>
+    <div class="search-box">
+        <input id="query" type="text" placeholder="Search CGCC student records">
+        <br>
+        <button onclick="searchGrades()">BdSearch</button>
+    </div>
+</div>
+
+<!-- RESULTS -->
+<div class="results" id="results">
+    <div class="result-title" id="studentName"></div>
+    <div class="result-url">https://my.cgcc.edu/student-records</div>
+
+    <div class="result-card" id="gradeInfo"></div>
+</div>
+
+<footer>
+    CGCC Student Services · BdSearch © 2025
+</footer>
+
+<script>
+function searchGrades() {
+    const q = document.getElementById("query").value.trim().toLowerCase();
+    const home = document.getElementById("home");
+    const results = document.getElementById("results");
+    const studentName = document.getElementById("studentName");
+    const gradeInfo = document.getElementById("gradeInfo");
+    const topBar = document.getElementById("topBar");
+    const topQuery = document.getElementById("topQuery");
+
+    // FAKE CGCC DATABASE — EDIT FREELY
+    const db = {
+        "colin shiv": {
+            program: "Computer Science",
+            term: "Fall 2025",
+            math: "A",
+            english: "A",
+            science: "A",
+            history: "A-",
+            gpa: "3.95"
+        },
+        "jane doe": {
+            program: "Business Administration",
+            term: "Fall 2025",
+            math: "B+",
+            english: "A-",
+            science: "B",
+            history: "A",
+            gpa: "3.4"
+        }
+    };
+
+    home.style.display = "none";
+    topBar.style.display = "flex";
+    results.style.display = "block";
+    topQuery.value = q;
+
+    if (db[q]) {
+        const g = db[q];
+        studentName.textContent = "CGCC Student Academic Record";
+        gradeInfo.innerHTML = `
+            <strong>Name:</strong> ${q.toUpperCase()}<br>
+            <strong>Program:</strong> ${g.program}<br>
+            <strong>Term:</strong> ${g.term}<br><br>
+
+            <strong>Math:</strong> ${g.math}<br>
+            <strong>English:</strong> ${g.english}<br>
+            <strong>Science:</strong> ${g.science}<br>
+            <strong>History:</strong> ${g.history}<br><br>
+
+            <strong>Cumulative GPA:</strong> ${g.gpa}
+        `;
+    } else {
+        studentName.textContent = "No CGCC student record found";
+        gradeInfo.innerHTML = "Try refining your search.";
+    }
+}
+</script>
+
+</body>
+</html>
